@@ -125,4 +125,5 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
 const reset=c=>c.style.transform="";
 document.addEventListener("pointermove",e=>{const c=e.target.closest("div.card");if(!c)return;const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateX(${(.5-(e.clientY-r.top)/r.height)*9}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*9}deg)`;c.onpointerleave=c.onpointercancel=c.onpointerup=()=>reset(c)});
 }
+if(/Android/i.test(navigator.userAgent))document.addEventListener("click",e=>{const a=e.target.closest('a[href^="https://ipn.eg/"]');if(!a)return;e.preventDefault();location.href="intent://"+a.href.slice(8)+"#Intent;scheme=https;package=com.egyptianbanks.instapay;S.browser_fallback_url="+encodeURIComponent(a.href)+";end"});
 </script></body></html>
