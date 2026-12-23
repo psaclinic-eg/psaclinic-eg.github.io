@@ -82,7 +82,7 @@ body::before,body::after{animation:none!important}
 <section id="rewards"><h2 class="ltr">PSA REWARDS</h2><div class="card gold"><p class="ltr">Your Loyalty Deserves a Surprise! — Your Maintenance Journey</p><p>5 زيارات للصيانة الدورية المعتمدة للحصول على المفاجأة 🎁</p><ol class="steps"><li>1</li><li>2</li><li>3</li><li>4</li><li>5 🎁</li></ol><form id="vf" dir="rtl"><h3>سجّل زيارتك</h3><label>الاسم<input name="name" required></label><label>رقم الواتساب<input name="phone" type="tel" inputmode="numeric" required pattern="01[0125][0-9]{8}" title="11 رقم بالأرقام الإنجليزية"></label><label>السيارة<input name="car" required></label><label>تاريخ الزيارة<input name="date" type="date" required></label><button class="btn pulse" style="--c:#128c4b">إرسال الزيارة عبر واتساب</button><p>بعد اعتماد المركز للزيارة، يصلك الرد بعدد زياراتك.</p></form></div></section>
 <section id="pay"><h2 data-en="Electronic payment">طرق الدفع الإلكتروني</h2>
 <p data-en="Beneficiary: PSA Clinic – Ali Al-Zanatey. Opening the dialer does not complete a payment. Check the details and confirm the transfer yourself.">اسم المستفيد: PSA Clinic – Ali Al-Zanatey. فتح لوحة الاتصال لا يعني إتمام الدفع. راجع بيانات التحويل وأكّد العملية بنفسك.</p>
-<div class="grid row" id="wallets"></div><p id="msg" role="status"></p></section>
+<label>المبلغ بالجنيه / Amount<input id="amt" type="number" min="1" inputmode="numeric"></label><p>اضغط «تحويل مباشر» فتظهر لوحة الاتصال وفيها الكود والرقم. راجعهم قبل الاتصال. خانة المبلغ لفودافون كاش فقط.</p><div class="grid row" id="wallets"></div><p id="msg" role="status"></p></section>
 
 <section id="reviews"><h2 data-en="Reviews">التقييمات</h2><div class="grid"><div class="card"><h3 data-en="Google reviews">تقييمات Google</h3><p data-en="Open our Google Maps page to read or add a review.">افتح صفحتنا على خرائط Google لقراءة التقييمات أو إضافة تقييمك.</p><div class="row"><a class="btn" href="https://maps.app.goo.gl/Rod2qn7JNFaSWnkg7?g_st=ac" data-en="Review on Google">أضف تقييمك على Google</a></div></div>
 </div></section>
@@ -96,17 +96,20 @@ body::before,body::after{animation:none!important}
 // بيانات قابلة للتحديث
 const PHONE="01116660684";
 const SERVICES=[]; // أضف الخدمات التسع: ["الاسم العربي","English name"]
-const WALLETS=[["Vodafone Cash","#c4001a","*9#"],["Orange Cash","#c85a00","#7115#"],["e& Cash – اتصالات كاش","#8f1d22","*777#"],["WE Pay","#5c2d82","*7#"]];
+const WALLETS=[["Vodafone Cash","#c4001a","*9#"],["Orange Cash","#c85a00","#7115*1#"],["e& Cash – اتصالات كاش","#8f1d22","*777*1#"],["WE Pay","#5c2d82","*7*2#"]];
 const LINKS=[["InstaPay","#4b1f77","https://ipn.eg/S/alizanatey/instapay/4MGqPi"],["رابط الدفع الإلكتروني","#d5122e",""]]; // ضع الرابط الحقيقي ليظهر الزر
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 let en=false;
 function render(){
 $("#srv").innerHTML=SERVICES.length?SERVICES.map(s=>`<div class="card">${s[en?1:0]}</div>`).join(""):`<p>${en?"Contact us on WhatsApp to ask about our services.":"تواصل معنا عبر WhatsApp للاستفسار عن خدمات المركز."}</p>`;
-$("#wallets").innerHTML=WALLETS.map(([n,c,u])=>`<div class="card" style="--c:${c}"><h3>${n}</h3><p><b class="ltr">${PHONE}</b></p><p>${en?"Wallet menu code":"كود قائمة المحفظة"}: <b class="ltr">${u}</b></p><div class="row"><button class="btn pulse copy" style="--c:${c}">${en?"Copy number":"انسخ الرقم"}</button><a class="btn pulse" style="--c:${c}" href="tel:${u.replace(/#/g,"%23")}">${en?"Open dialer":"افتح لوحة الاتصال"}</a></div></div>`).join("")+`<div class="card" style="--c:#4b1f77"><h3>InstaPay</h3><p><b class="ltr">${PHONE}</b></p><div class="row"><a class="btn pulse" style="--c:#4b1f77" href="${LINKS[0][2]}" target="_blank">${en?"Transfer now":"تحويل مباشر"}</a><button class="btn pulse copy" style="--c:#4b1f77">${en?"Copy number":"انسخ الرقم"}</button></div></div>`+LINKS.slice(1).filter(l=>l[2]).map(([n,c,u])=>`<a class="btn pulse" style="--c:${c}" href="${u}">${n}</a>`).join("");
+$("#wallets").innerHTML=WALLETS.map(([n,c,u])=>`<div class="card" style="--c:${c}"><h3>${n}</h3><p><b class="ltr">${PHONE}</b></p><p>${en?"Transfer code":"كود التحويل"}: <b class="ltr">${u==="*9#"?"*9*7*"+PHONE+"#":u.slice(0,-1)+"*"+PHONE+"#"}</b></p><div class="row"><button class="btn pulse copy" style="--c:${c}">${en?"Copy number":"انسخ الرقم"}</button><a class="btn pulse" style="--c:${c}" data-u="${u}" href="tel:${u.replace(/#/g,"%23")}">${en?"Direct transfer":"تحويل مباشر"}</a></div></div>`).join("")+`<div class="card" style="--c:#4b1f77"><h3>InstaPay</h3><p><b class="ltr">${PHONE}</b></p><div class="row"><a class="btn pulse" style="--c:#4b1f77" href="${LINKS[0][2]}" target="_blank">${en?"Transfer now":"تحويل مباشر"}</a><button class="btn pulse copy" style="--c:#4b1f77">${en?"Copy number":"انسخ الرقم"}</button></div></div>`+LINKS.slice(1).filter(l=>l[2]).map(([n,c,u])=>`<a class="btn pulse" style="--c:${c}" href="${u}">${n}</a>`).join("");
 $$(".copy").forEach(b=>b.onclick=()=>navigator.clipboard.writeText(PHONE).then(()=>$("#msg").textContent=en?"Number copied":"تم نسخ الرقم "+PHONE).catch(()=>$("#msg").textContent="انسخ الرقم يدويًا: "+PHONE));
 }
 $("#lang").onclick=()=>{en=!en;document.documentElement.lang=en?"en":"ar";document.documentElement.dir=en?"ltr":"rtl";$("#lang").textContent=en?"العربية":"English";$$("[data-en]").forEach(e=>{e.dataset.ar??=e.textContent;e.textContent=en?e.dataset.en:e.dataset.ar});render()};
 render();
+$("#wallets").addEventListener("click",e=>{const a=e.target.closest("a[data-u]");if(!a)return;
+if(a.dataset.u==="*9#"){const m=parseInt($("#amt").value,10);a.href="tel:"+(`*9*7*${PHONE}*`+(m>0?m+"#":"#").replace("*#","#")).replace(/#/g,"%23")}
+else{navigator.clipboard?.writeText(PHONE).catch(()=>{});a.href="tel:"+(a.dataset.u.slice(0,-1)+"*"+PHONE+"#").replace(/#/g,"%23")}});
 $("#vf").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
 window.open("https://wa.me/201116660684?text="+encodeURIComponent(`تسجيل زيارة PSA Rewards\nالاسم: ${d.name}\nرقم الواتساب: ${d.phone}\nالسيارة: ${d.car}\nتاريخ الزيارة: ${d.date}\nبرجاء اعتماد الزيارة وإرسال عدد زياراتي.`),"_blank")};
 $("#bf").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
